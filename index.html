@@ -342,9 +342,17 @@ tvButtons.forEach((b,i)=>b.addEventListener('click',()=>pickCampaign(i)));
 $('tv-prev').addEventListener('click',()=>pickCampaign(campIndex-1));$('tv-next').addEventListener('click',()=>pickCampaign(campIndex+1));
 $('tv-pause').addEventListener('click',()=>{campPaused=!campPaused;syncCampaign()});
 $('tv-cta').addEventListener('click',()=>{const m=shoes[campaigns[campIndex].id-1];switchGroup(m.group);display(m.id-1);$('stage').scrollIntoView({behavior:motion.matches?'instant':'smooth',block:'start'});document.querySelector('.story-chip[aria-pressed=true]').focus({preventScroll:true});});
-if('IntersectionObserver' in window){new IntersectionObserver(rows=>{campVisible=rows[0].isIntersecting;if(campVisible&&!camp.dataset.preloaded){camp.dataset.preloaded='1';campaigns.slice(1).forEach(a=>{new Image().src=a.photo})}syncCampaign()},{threshold:.35}).observe($('tv-screen'));}
-else campVisible=true;
-document.addEventListener('visibilitychange',syncCampaign);motion.addEventListener?.('change',syncCampaign);
+function measureCampaign(){
+ const frame=$('tv-screen').getBoundingClientRect();
+ const visible=Math.max(0,Math.min(innerHeight,frame.bottom)-Math.max(0,frame.top))>=Math.min(frame.height*.30,innerHeight*.3);
+ if(visible&&!camp.dataset.preloaded){camp.dataset.preloaded='1';campaigns.slice(1).forEach(a=>{const prefetch=new Image();prefetch.src=a.photo})}
+ if(visible!==campVisible){campVisible=visible;syncCampaign()}
+}
+if('IntersectionObserver' in window)new IntersectionObserver(measureCampaign,{threshold:[0,.30,.55]}).observe($('tv-screen'));
+window.addEventListener('load',measureCampaign,{once:true});window.addEventListener('pageshow',measureCampaign);window.addEventListener('hashchange',measureCampaign);
+window.addEventListener('scroll',measureCampaign,{passive:true});window.addEventListener('resize',measureCampaign,{passive:true});
+requestAnimationFrame(()=>requestAnimationFrame(measureCampaign));
+document.addEventListener('visibilitychange',()=>{measureCampaign();syncCampaign()});motion.addEventListener?.('change',syncCampaign);
 showCampaign(0,false);syncCampaign();
 
 </script></body></html>
