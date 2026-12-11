@@ -74,6 +74,24 @@ dialog{border:0;border-radius:20px;background:#fff8ee;color:#291f1b;padding:28px
 @keyframes tv-camera{from{transform:scale(1)}to{transform:scale(1.07) translateX(-.4%)}}
 @media(max-width:630px){.tv-screen{min-height:490px}.tv-shot{height:65%;object-fit:cover;object-position:80% 50%;transform-origin:83% 30%;}.tv-scrim{background:linear-gradient(0deg,#08090c 16%,#08090cef 35%,#08090c04 76%),linear-gradient(90deg,#08090c6d,transparent 85%)}.tv-copy{width:100%;min-width:0;padding:19px}.tv-copy h3{font-size:clamp(38px,10.5vw,62px)}.tv-title>span{display:none}.tv-brand{width:100%;margin-bottom:2px}.tv-deck{gap:6px}.tv-channels button,.tv-controls button{min-width:32px;min-height:42px;padding-inline:6px}.tv-note{font-size:11px}}
 @media(prefers-reduced-motion:reduce){.tv-shot{animation:none!important}}
+
+.w13-campaign{position:relative;overflow:hidden;color:var(--ink);padding-top:clamp(36px,6vw,90px);background:radial-gradient(ellipse at 48% 26%,var(--light) 5%,transparent 67%),radial-gradient(ellipse at 96% 6%,var(--deep),transparent 59%),linear-gradient(168deg,var(--edge),var(--light) 63%,var(--edge))}
+.broadcast{position:relative;z-index:1}
+.w13-campaign::before{content:"";position:absolute;inset:-24% -14%;pointer-events:none;background:radial-gradient(ellipse at 22% 55%,color-mix(in srgb,var(--light) 69%,white) 0,transparent 44%),radial-gradient(ellipse at 78% 42%,color-mix(in srgb,var(--deep) 80%,var(--brand)) 0,transparent 42%);opacity:.62;animation:tv-colour-drift 13s ease-in-out infinite alternate}
+.tv-title{margin-bottom:clamp(14px,2.3vw,31px)}.tv-title>span,.tv-note{color:var(--ink)}.tv-title .tv-mono{display:block;margin-bottom:10px}
+.tv-title .tv-lockup{margin:0;display:flex;align-items:center;width:max-content;max-width:100%;gap:clamp(9px,1.5vw,24px);color:var(--brand)}
+.tv-title .tv-lockup .brand-emblem{width:clamp(42px,5.65vw,85px);height:auto;aspect-ratio:1318/1644;animation:tv-emblem-float 4.8s ease-in-out infinite}
+.tv-title .tv-lockup .brand-word{font-size:clamp(34px,7vw,100px);line-height:.93}
+.tv-tag{font:900 clamp(12px,1.7vw,25px)/1 ui-monospace,monospace;letter-spacing:-.075em;border:1px solid currentColor;padding:.38em .45em;border-radius:.28em;color:var(--ink);align-self:center}
+.tv-shell{--tv-bezel:color-mix(in srgb,var(--light) 65%,var(--edge));background:linear-gradient(151deg,color-mix(in srgb,var(--light) 76%,white),var(--tv-bezel) 26%,var(--edge) 85%,var(--deep));border-color:color-mix(in srgb,var(--light) 78%,var(--ink));box-shadow:0 24px 65px color-mix(in srgb,var(--deep) 70%,transparent),inset 0 2px 1px #fff8}
+.tv-screen{border-color:color-mix(in srgb,var(--ink) 65%,var(--deep))}.tv-scrim{--tv-shade:color-mix(in srgb,var(--deep) 32%,#050608);background:linear-gradient(90deg,color-mix(in srgb,var(--tv-shade) 94%,transparent) 2%,color-mix(in srgb,var(--tv-shade) 59%,transparent) 32%,transparent 69%),linear-gradient(0deg,#07090bbb,transparent 45%)}
+.tv-brand{color:var(--ink)}.tv-controls button,.tv-channels button{color:var(--ink);border-color:color-mix(in srgb,var(--ink) 48%,transparent);background:color-mix(in srgb,var(--light) 79%,white)}.tv-shell button:focus-visible{outline-color:var(--ink)}#tv-cta:focus-visible{outline-color:white}
+@keyframes tv-colour-drift{from{transform:translate3d(-7%,-3%,0) scale(.97)}to{transform:translate3d(8%,5%,0) scale(1.1)}}
+@keyframes tv-emblem-float{0%,100%{transform:perspective(330px) translateY(0) rotateY(-8deg)}50%{transform:perspective(330px) translateY(-5px) rotateY(12deg)}}
+.w13-campaign[data-paused=true]::before,.w13-campaign[data-paused=true] .tv-lockup .brand-emblem{animation-play-state:paused}
+@media(max-width:630px){.tv-scrim{background:linear-gradient(0deg,var(--tv-shade) 16%,color-mix(in srgb,var(--tv-shade) 93%,transparent) 35%,transparent 76%),linear-gradient(90deg,#08090c6d,transparent 85%)}.tv-title .tv-mono{margin-bottom:8px}.tv-title .tv-lockup{gap:8px}.tv-title .tv-lockup .brand-word{font-size:clamp(29px,8.9vw,55px)}}
+@media(prefers-reduced-motion:reduce){.w13-campaign::before,.tv-title .tv-lockup .brand-emblem{animation:none!important}}
+
 </style></head>
 <body>
 <div class="stage" id="stage" data-group="footwear">
@@ -90,7 +108,7 @@ dialog{border:0;border-radius:20px;background:#fff8ee;color:#291f1b;padding:28px
 <div class="toast" role="status" id="toast"></div>
 </div>
 <section class="w13-campaign" id="campaign" aria-labelledby="campaign-heading" data-paused="true">
-<div class="broadcast"><header class="tv-title"><div><span class="tv-mono">Wolfcore13 / Campaign studio</span><h2 id="campaign-heading">Wolfcore TV</h2></div><span class="tv-mono">05 channels / Preview</span></header>
+<div class="broadcast"><header class="tv-title"><div><span class="tv-mono">Wolfcore13 / Campaign studio</span><h2 class="tv-lockup" id="campaign-heading" aria-label="Wolfcore13 TV"><svg class="brand-emblem" viewBox="372 202 1318 1644" aria-hidden="true" focusable="false" fill="currentColor"><path d="M509 207 754 458 1016 1007 1316 486 1546 207 1534 549 1528 569 1422 773 1160 1185 1025 1840 892 1174 740 963 533 538Z"/><path d="M492 740 672 1035 820 1270 933 1747 601 1351 373 950Z"/><path d="M1567 705 1689 943 1428 1393 1103 1767 1226 1287 1371 1026Z"/></svg><span class="brand-word" aria-hidden="true"><span class="brand-letter">W</span><span class="brand-letter">O</span><span class="brand-letter">L</span><span class="brand-letter">F</span><span class="brand-letter">C</span><span class="brand-letter">O</span><span class="brand-letter">R</span><span class="brand-letter">E</span><span class="brand-letter">1</span><span class="brand-letter">3</span></span><span class="tv-tag" aria-hidden="true">TV</span></h2></div><span class="tv-mono">05 channels / Preview</span></header>
 <div class="tv-shell" id="tv-shell">
 <div class="tv-screen" id="tv-screen"><img class="tv-shot" id="tv-art" width="1280" height="720" alt="" decoding="async"><div class="tv-scrim"></div><div class="tv-scan"></div>
 <div class="tv-osd"><span class="tv-chip"><i></i><span id="tv-channel">CH 01 / 05</span></span><span class="tv-chip">OFFER PREVIEW</span></div>
@@ -170,11 +188,12 @@ function paintBag(){
  }
 }
 
+function lockupDecoder(lockup,getSeed){
 let decodeFrame=0;
-const brandLetters=[...document.querySelectorAll('.brand-letter')];
+const brandLetters=[...lockup.querySelectorAll('.brand-letter')];
 const cipher='0123456789ABCDEFGHJKLMNPQSTUVWXYZ';
-function decodeBrand(){
- cancelAnimationFrame(decodeFrame);
+function decode(){
+ cancelAnimationFrame(decodeFrame);decodeFrame=0;
  brandLetters.forEach(letter=>{letter.removeAttribute('data-code');letter.getAnimations?.().forEach(a=>a.cancel());});
  if(motion.matches||!brandLetters[0]?.animate)return;
  const started=performance.now();
@@ -184,7 +203,7 @@ function decodeBrand(){
    if(newTick!==tick){tick=newTick;
      brandLetters.forEach((letter,i)=>{
        if(elapsed>=480+i*52){letter.removeAttribute('data-code');return}
-       const glyph=cipher[(i*13+tick*11+index*7)%cipher.length];
+       const glyph=cipher[(i*13+tick*11+getSeed()*7)%cipher.length];
        letter.setAttribute('data-code',glyph);
      });
    }
@@ -203,8 +222,13 @@ function decodeBrand(){
  });
  show(started);
 }
-motion.addEventListener?.('change',()=>{if(motion.matches)decodeBrand()});
-document.querySelector('.brand-lockup').addEventListener('pointerenter',()=>{if(!decodeFrame)decodeBrand()});
+motion.addEventListener?.('change',()=>{if(motion.matches)decode()});
+lockup.addEventListener('pointerenter',()=>{if(!decodeFrame)decode()});
+return decode;
+}
+const decodeBrand=lockupDecoder(document.querySelector('.brand-lockup'),()=>index);
+
+
 
 let brandIntroduced=false;
 function display(n,animate=true){
@@ -288,6 +312,8 @@ const tvFilms=["data:image/webp;base64,UklGRlqkAABXRUJQVlA4IE6kAABwmQOdASoABdACP
 campaigns.forEach((ad,i)=>{ad.photo=tvFilms[i]});
 let campIndex=0,campVisible=false,campPaused=false,campTicker;
 const camp=$('campaign'),tvButtons=Array.from(camp.querySelectorAll('[data-tv]'));
+const decodeTV=lockupDecoder($('campaign-heading'),()=>campIndex);
+let wasTVRunning=false;
 function showCampaign(index,animated){
  campIndex=(index+campaigns.length)%campaigns.length;const ad=campaigns[campIndex],m=shoes[ad.id-1];
  $('tv-shell').style.setProperty('--tv-accent',ad.accent);
@@ -298,6 +324,7 @@ function showCampaign(index,animated){
  tvButtons.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===campIndex)));
  const shot=$('tv-art');shot.alt=ad.alt;shot.src=ad.photo;shot.style.animationName='none';void shot.offsetWidth;shot.style.animationName='';
  if(animated&&!motion.matches&&$('tv-screen').animate){
+  decodeTV();
   $('tv-screen').animate([{filter:'brightness(.55)'},{filter:'brightness(1)'}],{duration:360,easing:'ease-out'});
   camp.querySelector('.tv-copy').animate([{opacity:.45,transform:'translateY(8px)'},{opacity:1,transform:'none'}],{duration:420,easing:'ease-out'});
  }
@@ -305,6 +332,8 @@ function showCampaign(index,animated){
 function syncCampaign(){
  clearInterval(campTicker);const allowed=!campPaused&&!motion.matches;const running=allowed&&campVisible&&!document.hidden;
  camp.dataset.paused=String(!running);$('tv-pause').textContent=allowed?'Pause':'Play';$('tv-pause').disabled=motion.matches;
+ if(running&&!wasTVRunning)decodeTV();
+ wasTVRunning=running;
  if(running)campTicker=setInterval(()=>showCampaign(campIndex+1,true),7000);
 }
 function pickCampaign(index){showCampaign(index,true);syncCampaign()}
