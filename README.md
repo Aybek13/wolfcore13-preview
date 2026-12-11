@@ -1,3 +1,4 @@
-# Wolfcore13 — design preview
+# Wolfcore13 Track Session
+Public UK storefront preview. Products, visuals and prices are illustrative. Checkout is disabled.
 
-Static, non-transactional design preview. Example products and prices; checkout disabled.
+[Open the storefront](https://aybek13.github.io/wolfcore13-preview/)

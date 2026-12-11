@@ -1,28 +1,122 @@
 <!doctype html>
-<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><meta name="theme-color" content="#111410"><title>Wolfcore13 — Ritmini bul</title><link rel="stylesheet" href="./style.css"><script src="./shop.js" defer></script></head>
-<body><a class="skip" href="#koleksiyon">Koleksiyona geç</a>
-<div class="notice">WOLFCORE13 &nbsp; / &nbsp; KOLEKSİYON ÖNİZLEMESİ</div>
-<header class="top">
-  <a class="brand" href="./" aria-label="Wolfcore 13 ana sayfa">WOLFCORE<span>13</span></a>
-  <nav aria-label="Koleksiyonlar"><a href="#koleksiyon" data-filter="Kadın">Kadın</a><a href="#koleksiyon" data-filter="Erkek">Erkek</a><a href="#koleksiyon" data-filter="Ayakkabı">Ayakkabı</a><a href="#koleksiyon" data-filter="Giyim">Giyim</a></nav>
-  <button id="basket" type="button">Sepet <span id="count">0</span></button>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#132987">
+<meta name="description" content="The Wolfcore13 UK concept collection. Discover running trainers and sportswear.">
+<title>Wolfcore13 | Track Session</title>
+<link rel="stylesheet" href="./style.css">
+<script src="./store.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#collection">Skip to collection</a>
+<header class="mast">
+  <a class="wordmark" href="./" aria-label="Wolfcore13 home">WOLFCORE<span>13</span></a>
+  <nav aria-label="Shop categories">
+    <a href="#collection" data-category="trainers">Trainers</a>
+    <a href="#collection" data-category="sportswear">Sportswear</a>
+  </nav>
+  <button class="bag-toggle" id="bag-toggle" type="button" aria-haspopup="dialog">Bag <span id="bag-count">0</span></button>
 </header>
 <main>
-<section class="hero" aria-labelledby="hero-title">
-  <img class="hero-photo" src="./assets/hero.jpg" width="1600" height="900" alt="" fetchpriority="high">
-  <div class="hero-inner"><div class="hero-copy"><p class="eyebrow"><span></span> WOLFCORE13 · RUN & TRAIN</p><h1 id="hero-title">RİTMİNİ<br><em>BUL.</em></h1><p class="hero-detail">Koşu parkurundan antrenman salonuna. Kendi hızında hareket et.</p><a class="action" href="#koleksiyon">Koleksiyonu keşfet</a></div><div class="hero-note" aria-hidden="true"><span>W13</span><small>RUN & TRAIN</small></div></div>
-</section>
-<section class="routes" aria-label="Koleksiyonları keşfet">
-  <a class="route route-run" href="#koleksiyon" data-filter="Ayakkabı"><img src="./assets/pace.jpg" alt="" loading="lazy" width="640" height="427"><div><p class="eyebrow">KOŞU VE ANTRENMAN</p><h2>Ayakkabı</h2><span>Koleksiyonu gör</span></div></a>
-  <a class="route route-train" href="#koleksiyon" data-filter="Giyim"><img src="./assets/flex.jpg" alt="" loading="lazy" width="640" height="427"><div><p class="eyebrow">ANTRENMAN VE GÜNLÜK</p><h2>Spor giyim</h2><span>Koleksiyonu gör</span></div></a>
-</section>
-<section class="collection" id="koleksiyon">
-  <div class="section-head"><div><p class="eyebrow">WOLFCORE13 KOLEKSİYONU</p><h2>Harekete geç.</h2></div><p>Örnek ürünler ve fiyatlar.<br>Bu önizlemede satış yapılmaz.</p></div>
-  <div id="filters" class="filters" aria-label="Ürün filtreleri"><button type="button" data-filter="Tümü" aria-pressed="true">Tümü</button><button type="button" data-filter="Kadın" aria-pressed="false">Kadın</button><button type="button" data-filter="Erkek" aria-pressed="false">Erkek</button><button type="button" data-filter="Ayakkabı" aria-pressed="false">Ayakkabı</button><button type="button" data-filter="Giyim" aria-pressed="false">Giyim</button></div>
-  <div id="products" class="products"></div><p id="status" class="sr" role="status"></p>
-</section>
-<section class="closeout"><p class="eyebrow">WOLFCORE13</p><h2>Bugün kendi<br>rekorunla yarış.</h2><a href="#koleksiyon">Koleksiyona dön</a></section>
+  <section class="campaign" aria-labelledby="campaign-title">
+    <img class="campaign-photo" src="./assets/track.webp" width="1536" height="1024" alt="" fetchpriority="high">
+    <div class="running-line" aria-hidden="true"></div>
+    <div class="campaign-inner">
+      <h1 id="campaign-title">Own the<br>bend.</h1>
+      <p>Running trainers and sportswear.</p>
+      <a class="primary campaign-action" href="#collection" data-category="trainers">Shop trainers <span class="arrow" aria-hidden="true"></span></a>
+    </div>
+    <span class="campaign-caption">Concept campaign</span>
+  </section>
+
+  <section class="collection wrap" id="collection" aria-labelledby="collection-title" tabindex="-1">
+    <div class="collection-heading">
+      <h2 id="collection-title">Track collection</h2>
+      <p>Concept products and sample prices in GBP. Checkout is disabled.</p>
+    </div>
+    <div class="collection-layout">
+      <div class="collection-tools">
+        <fieldset>
+          <legend>Category</legend>
+          <div id="categories" class="choices">
+            <button type="button" data-category="all" aria-pressed="true">All</button>
+            <button type="button" data-category="trainers" aria-pressed="false">Trainers</button>
+            <button type="button" data-category="sportswear" aria-pressed="false">Sportswear</button>
+          </div>
+        </fieldset>
+        <label for="audience">Shop by</label>
+        <select id="audience">
+          <option value="all">Everyone</option>
+          <option value="women">Women</option>
+          <option value="men">Men</option>
+        </select>
+      </div>
+      <div class="results">
+        <p class="results-count" id="results-count" role="status"></p>
+        <ul id="products" class="product-list"></ul>
+        <noscript><p>Enable JavaScript to browse sizes and use the bag.</p></noscript>
+      </div>
+    </div>
+  </section>
+
+  <section class="editorial" aria-labelledby="editorial-title">
+    <img src="./assets/apparel.webp" width="1536" height="1024" loading="lazy" alt="Concept campaign showing cobalt and charcoal sportswear at the track">
+    <div class="editorial-copy">
+      <h2 id="editorial-title">Between laps.</h2>
+      <p>Training tops, a running vest and shorts.</p>
+      <a class="editorial-link" href="#collection" data-category="sportswear">Shop sportswear <span class="arrow" aria-hidden="true"></span></a>
+    </div>
+  </section>
 </main>
-<footer><a class="brand" href="./">WOLFCORE<span>13</span></a><span>Mağaza önizlemesi · Ödeme kapalı</span></footer>
-<dialog id="cart" aria-labelledby="cart-title"><form method="dialog"><button type="submit" class="close" aria-label="Sepeti kapat">×</button></form><p class="eyebrow">WOLFCORE13</p><h2 id="cart-title">Sepetin</h2><ul id="lines"></ul><p id="total"></p><p class="cart-note">Bu önizlemede ödeme alınmaz.</p><form method="dialog"><button class="action" type="submit">Alışverişe dön</button></form></dialog>
-</body></html>
+<footer class="wrap footer">
+  <a class="wordmark" href="./" aria-label="Wolfcore13 home">WOLFCORE<span>13</span></a>
+  <p>United Kingdom · GBP</p>
+  <a href="#collection" data-category="all">Back to collection</a>
+</footer>
+
+<dialog id="product-dialog" class="product-dialog" aria-labelledby="product-title">
+  <div class="product-dialog-layout">
+    <form method="dialog"><button class="close" type="submit" aria-label="Close product details">×</button></form>
+    <div class="gallery">
+      <img id="product-image" src="./assets/shoe.webp" alt="" width="720" height="480" loading="lazy">
+      <div class="gallery-controls" id="gallery-controls" aria-label="Product image views"></div>
+    </div>
+    <div class="purchase-panel">
+      <p id="product-category" class="support"></p>
+      <h2 id="product-title"></h2>
+      <p id="product-price" class="price"></p>
+      <p id="product-description"></p>
+      <form id="purchase-form">
+        <label for="size" id="size-label">Choose a size</label>
+        <select id="size" required></select>
+        <p id="size-error" class="error" role="alert" hidden></p>
+        <button type="submit" class="primary">Add to bag</button>
+      </form>
+      <p class="support">Concept product · Sample price</p>
+    </div>
+  </div>
+</dialog>
+
+<dialog id="bag-dialog" class="bag-dialog" aria-labelledby="bag-title">
+  <div class="bag-shell">
+    <header class="bag-header">
+      <h2 id="bag-title">Your bag</h2>
+      <form method="dialog"><button class="close" type="submit" aria-label="Close bag">×</button></form>
+    </header>
+    <p id="bag-notice" class="sr" role="status"></p>
+    <div class="bag-content">
+      <ul id="bag-lines"></ul>
+      <p id="bag-empty">Your bag is empty.</p>
+    </div>
+    <div class="bag-summary">
+      <p><span>Subtotal</span> <strong id="bag-total" aria-live="polite">£0.00</strong></p>
+      <p class="support">Checkout is disabled in this preview.</p>
+      <form method="dialog"><button class="primary" type="submit">Continue shopping</button></form>
+    </div>
+  </div>
+</dialog>
+</body>
+</html>
