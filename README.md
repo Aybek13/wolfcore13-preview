@@ -1,4 +1,5 @@
-# Wolfcore13 Trainer Orbit
-Public UK storefront preview. Products, visuals and prices are illustrative. Checkout is disabled.
+# Wolfcore13 UK trainer showcase
 
-[Open the storefront](https://aybek13.github.io/wolfcore13-preview/)
+Public demo storefront with sample catalogue, product views and a local bag. The full server-backed demo is linked from the storefront and requires authorised access.
+
+[Open the showcase](https://aybek13.github.io/wolfcore13-preview/)
