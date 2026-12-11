@@ -32,6 +32,13 @@ dialog{border:0;border-radius:20px;background:#fff8ee;color:#291f1b;padding:28px
 @media(max-width:820px),(max-aspect-ratio:1/1){.head{gap:6px}.brand-lockup{gap:9px;padding:8px 11px;border-radius:0 16px 0 16px}.brand-emblem{width:clamp(34px,10vw,55px);height:clamp(43px,13vw,68px)}.brand-word{font-size:clamp(25px,7vw,49px);letter-spacing:-.075em}.brand-copy small{margin-top:.6em}.bag-pill{padding:.55em .58em;font-size:12px}}
 @media(max-width:360px){.brand-lockup{padding-inline:8px;gap:7px}.brand-word{font-size:23px}.brand-emblem{width:31px;height:39px}}
 
+
+/* No opaque panel, frame, or tile behind the wordmark. */
+.brand-lockup{background:transparent;border:0;border-radius:0;padding-inline:0;box-shadow:none}
+.brand-emblem{filter:drop-shadow(0 0 .8px #1b1325) drop-shadow(0 2px 2px #170d164f)}
+.brand-letter{-webkit-text-stroke:.65px #251321;paint-order:stroke fill;text-shadow:0 2px 2px #170d1645}
+.brand-copy small{text-shadow:0 1px 2px #1b1325}
+
 </style></head>
 <body>
 <div class="stage" id="stage">
