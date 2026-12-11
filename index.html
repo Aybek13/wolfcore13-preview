@@ -39,6 +39,12 @@ dialog{border:0;border-radius:20px;background:#fff8ee;color:#291f1b;padding:28px
 .brand-letter{-webkit-text-stroke:.65px #251321;paint-order:stroke fill;text-shadow:0 2px 2px #170d1645}
 .brand-copy small{text-shadow:0 1px 2px #1b1325}
 
+
+.brand-word{perspective:480px;perspective-origin:50% 50%}
+.brand-letter{position:relative;transform-origin:50% 52%;backface-visibility:hidden}
+.brand-letter[data-code]{-webkit-text-fill-color:transparent;-webkit-text-stroke-color:transparent;text-shadow:none}
+.brand-letter[data-code]::after{content:attr(data-code);position:absolute;inset:0;text-align:center;-webkit-text-fill-color:var(--brand);-webkit-text-stroke:.65px #251321;text-shadow:0 1px 2px #170d1650}
+
 </style></head>
 <body>
 <div class="stage" id="stage">
@@ -98,6 +104,43 @@ function paintBag(){
    const remove=document.createElement('button');remove.type='button';remove.textContent='Remove';remove.setAttribute('aria-label','Remove '+shoes[x.id-1].name+' UK '+x.size);remove.addEventListener('click',()=>{bag.splice(i,1);save();paintBag();const target=$('bag-lines').querySelector('button')||$('bag').querySelector('.close');target.focus()});row.append(caption,remove);$('bag-lines').append(row);
  }
 }
+
+let decodeFrame=0;
+const brandLetters=[...document.querySelectorAll('.brand-letter')];
+const cipher='0123456789ABCDEFGHJKLMNPQSTUVWXYZ';
+function decodeBrand(){
+ cancelAnimationFrame(decodeFrame);
+ brandLetters.forEach(letter=>{letter.removeAttribute('data-code');letter.getAnimations?.().forEach(a=>a.cancel());});
+ if(motion.matches||!brandLetters[0]?.animate)return;
+ const started=performance.now();
+ let tick=-1;
+ const show=now=>{
+   const elapsed=now-started,newTick=Math.floor(elapsed/69);
+   if(newTick!==tick){tick=newTick;
+     brandLetters.forEach((letter,i)=>{
+       if(elapsed>=480+i*52){letter.removeAttribute('data-code');return}
+       const glyph=cipher[(i*13+tick*11+index*7)%cipher.length];
+       letter.setAttribute('data-code',glyph);
+     });
+   }
+   if(elapsed<1010)decodeFrame=requestAnimationFrame(show);
+   else {brandLetters.forEach(letter=>letter.removeAttribute('data-code'));decodeFrame=0;}
+ };
+ brandLetters.forEach((letter,i)=>{
+   const d=i%2===0?1:-1;
+   letter.animate([
+      {transform:'translateZ(-94px) rotateY('+(-65*d)+'deg) scale(.69)',opacity:.48},
+      {transform:'translateZ(63px) rotateY('+(39*d)+'deg) scale(1.07)',opacity:1,offset:.30},
+      {transform:'translateZ(-38px) rotateY('+(-23*d)+'deg) scale(.94)',opacity:.76,offset:.54},
+      {transform:'translateZ(18px) rotateY('+(10*d)+'deg)',opacity:1,offset:.76},
+      {transform:'translateZ(0) rotateY(0deg)',opacity:1}
+   ],{duration:890,delay:i*42,easing:'cubic-bezier(.39,.02,.22,1)',fill:'backwards'});
+ });
+ show(started);
+}
+motion.addEventListener?.('change',()=>{if(motion.matches)decodeBrand()});
+document.querySelector('.brand-lockup').addEventListener('pointerenter',()=>{if(!decodeFrame)decodeBrand()});
+
 let brandIntroduced=false;
 function display(n,animate=true){
  const old=index;if(n===old&&animate)return;
@@ -105,13 +148,7 @@ function display(n,animate=true){
 
  const brand=[['#c5ddff','#101824'],['#0797f6','#0a1525'],['#d0c86b','#1c2015'],['#43f000','#101810'],['#ffb46f','#21170f'],['#ff5015','#14100f'],['#ff202a','#170c10'],['#ff168c','#170b16'],['#ff829d','#210912'],['#cebcff','#1c142a'],['#08a2ff','#101727'],['#151515','#f6f3ea']][index];
  root.style.setProperty('--brand',brand[0]);root.style.setProperty('--brand-panel',brand[1]);
- if(typeof document.querySelector('.brand-letter')?.animate==='function'&&!motion.matches&&(animate||!brandIntroduced)){
-   document.querySelectorAll('.brand-letter').forEach((letter,i)=>{
-     letter.getAnimations().forEach(a=>a.cancel());
-     letter.animate([{transform:'translateY(.42em) skewY(-12deg)',opacity:.24},{transform:'translateY(-.09em) skewY(3deg)',opacity:1,offset:.72},{transform:'translateY(0) skewY(0)',opacity:1}],{duration:445,delay:i*26,easing:'cubic-bezier(.2,.8,.25,1)',fill:'backwards'});
-   });
-   const emblem=document.querySelector('.brand-emblem');emblem.getAnimations().forEach(a=>a.cancel());emblem.animate([{transform:'scale(.9) rotate(-5deg)'},{transform:'scale(1) rotate(0)'}],{duration:440,easing:'cubic-bezier(.2,.8,.25,1)'});
- }
+ if(animate||!brandIntroduced)decodeBrand();
  brandIntroduced=true;
 
  if(animate){size='';$('size').value=''}
