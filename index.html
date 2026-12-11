@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#132987">
 <meta name="description" content="The Wolfcore13 UK concept collection. Discover running trainers and sportswear.">
-<title>Wolfcore13 | Track Session</title>
+<title>Wolfcore13 | Trainer Orbit</title>
 <link rel="stylesheet" href="./style.css">
 <script src="./store.js" defer></script>
 </head>
@@ -21,15 +21,25 @@
   <button class="bag-toggle" id="bag-toggle" type="button" aria-haspopup="dialog">Bag <span id="bag-count">0</span></button>
 </header>
 <main>
-  <section class="campaign" aria-labelledby="campaign-title">
-    <img class="campaign-photo" src="./assets/track.webp" width="1536" height="1024" alt="" fetchpriority="high">
-    <div class="running-line" aria-hidden="true"></div>
-    <div class="campaign-inner">
-      <h1 id="campaign-title">Own the<br>bend.</h1>
-      <p>Running trainers and sportswear.</p>
-      <a class="primary campaign-action" href="#collection" data-category="trainers">Shop trainers <span class="arrow" aria-hidden="true"></span></a>
+  <section class="showcase" aria-labelledby="orbit-title">
+    <div class="showcase-copy">
+      <h1 id="orbit-title">Trainer orbit</h1>
+      <div class="orbit-selection" aria-live="polite" aria-atomic="true">
+        <h2 id="orbit-name">Apex Track Trainer</h2>
+        <p id="orbit-price">£115.00</p>
+      </div>
+      <button class="primary orbit-action" id="orbit-view" type="button" data-product="apex" aria-haspopup="dialog">View trainer <span class="arrow" aria-hidden="true"></span></button>
+      <p class="orbit-note">Concept trainers · Sample prices</p>
     </div>
-    <span class="campaign-caption">Concept campaign</span>
+    <div class="orbit-stage" id="orbit-stage" role="group" aria-label="Trainer showcase. Drag or use the arrow keys to change model." tabindex="0">
+      <div class="orbit-line" aria-hidden="true"></div>
+      <div class="orbit-items" id="orbit-items" aria-hidden="true"></div>
+    </div>
+    <div class="orbit-controls" aria-label="Trainer showcase controls">
+      <button type="button" id="orbit-prev" aria-label="Previous trainer"><span class="arrow reverse" aria-hidden="true"></span></button>
+      <span id="orbit-count" aria-hidden="true">1 / 3</span>
+      <button type="button" id="orbit-next" aria-label="Next trainer"><span class="arrow" aria-hidden="true"></span></button>
+    </div>
   </section>
 
   <section class="collection wrap" id="collection" aria-labelledby="collection-title" tabindex="-1">

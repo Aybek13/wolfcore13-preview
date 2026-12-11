@@ -1,7 +1,9 @@
 'use strict';
 
 const products = [
-  { id: 'apex', name: 'Apex Track Trainer', category: 'trainers', audience: ['women', 'men'], price: 11500, colour: 'Graphite / Chalk', description: 'A graphite mesh concept with a white segmented sole and a flash of lemon at the heel.', views: [{file:'shoe', label:'Side profile', alt:'Graphite Apex trainer in side profile'}, {file:'macro', label:'Material detail', alt:'Close-up of graphite mesh, the lemon heel tab and the white sole'}] },
+  { id: 'apex', name: 'Apex Track Trainer', category: 'trainers', audience: ['women', 'men'], price: 11500, orbit: 'apex-orbit', colour: 'Graphite / Chalk', description: 'A graphite mesh concept with a white segmented sole and a flash of lemon at the heel.', views: [{file:'shoe', label:'Side profile', alt:'Graphite Apex trainer in side profile'}, {file:'macro', label:'Material detail', alt:'Close-up of graphite mesh, the lemon heel tab and the white sole'}] },
+  { id: 'flux', name: 'Flux Road Trainer', category: 'trainers', audience: ['women', 'men'], price: 10500, orbit: 'flux', colour: 'Chalk / Cobalt', description: 'A chalk mesh trainer concept with a cobalt sole and a small citron heel tab.', views: [{ file: 'flux', label: 'Side profile', alt: 'Chalk and cobalt Flux Road Trainer concept' }] },
+  { id: 'ridge', name: 'Ridge Trail Trainer', category: 'trainers', audience: ['women', 'men'], price: 12500, orbit: 'ridge', colour: 'Olive / Clay', description: 'An olive trainer concept with a clay-coloured lugged outsole.', views: [{ file: 'ridge', label: 'Side profile', alt: 'Olive and clay Ridge Trail Trainer concept' }] },
   { id: 'pace-top', name: 'Pace Long Sleeve', category: 'sportswear', audience: ['women'], price: 4200, colour: 'Cobalt', description: 'A cobalt long-sleeve training top concept.', views: [{ file: 'top', label: 'Front view', alt: 'Cobalt long-sleeve training top concept' }] },
   { id: 'turn-vest', name: 'Turn Running Vest', category: 'sportswear', audience: ['men'], price: 3200, colour: 'Slate', description: 'A slate running vest concept with an open armhole.', views: [{ file: 'vest', label: 'Front view', alt: 'Slate running vest concept' }] },
   { id: 'relay-short', name: 'Relay Short', category: 'sportswear', audience: ['women','men'], price: 3800, colour: 'Black', description: 'A black running short concept with a clean hem.', views: [{ file: 'short', label: 'Front view', alt: 'Black running short concept' }] },
@@ -184,4 +186,68 @@ bagDialog.addEventListener('close', () => {
 
 renderProducts();
 renderBag();
-if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('motion');
+const orbitModels = products.filter(product => product.orbit);
+const orbitStage = get('orbit-stage');
+const orbitImages = orbitModels.map((product, index) => {
+  const image = new Image(840, 510);
+  image.className = 'orbit-item';
+  image.alt = '';
+  image.draggable = false;
+  image.fetchPriority = index === 0 ? 'high' : 'auto';
+  image.src = art(product.orbit);
+  get('orbit-items').append(image);
+  return image;
+});
+let orbitIndex = 0;
+let dragStart = null;
+
+function selectOrbit(index) {
+  orbitIndex = (index + orbitModels.length) % orbitModels.length;
+  const selected = orbitModels[orbitIndex];
+  get('orbit-name').textContent = selected.name;
+  get('orbit-price').textContent = money(selected.price);
+  get('orbit-view').dataset.product = selected.id;
+  get('orbit-count').textContent = (orbitIndex + 1) + ' / ' + orbitModels.length;
+  orbitImages.forEach((image, i) => {
+    const offset = (i - orbitIndex + orbitModels.length) % orbitModels.length;
+    image.dataset.position = ['active', 'next', 'previous'][offset];
+  });
+}
+
+get('orbit-prev').addEventListener('click', () => selectOrbit(orbitIndex - 1));
+get('orbit-next').addEventListener('click', () => selectOrbit(orbitIndex + 1));
+orbitStage.addEventListener('keydown', event => {
+  if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+  event.preventDefault();
+  selectOrbit(orbitIndex + (event.key === 'ArrowRight' ? 1 : -1));
+});
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+orbitStage.addEventListener('pointerdown', event => {
+  if (!event.isPrimary || event.button !== 0) return;
+  dragStart = { id: event.pointerId, x: event.clientX, y: event.clientY };
+  orbitStage.setPointerCapture(event.pointerId);
+});
+orbitStage.addEventListener('pointermove', event => {
+  if (dragStart?.id !== event.pointerId || reducedMotion.matches) return;
+  const dx = event.clientX - dragStart.x;
+  const dy = event.clientY - dragStart.y;
+  if (Math.abs(dx) <= Math.max(6, Math.abs(dy))) return;
+  orbitStage.classList.add('is-dragging');
+  orbitStage.style.setProperty('--drag-x', Math.max(-65, Math.min(65, dx * .35)) + 'px');
+});
+
+function finishOrbitGesture(event) {
+  if (dragStart?.id !== event.pointerId) return;
+  const dx = event.clientX - dragStart.x;
+  const dy = event.clientY - dragStart.y;
+  dragStart = null;
+  orbitStage.classList.remove('is-dragging');
+  orbitStage.style.removeProperty('--drag-x');
+  if (event.type === 'pointerup' && Math.abs(dx) >= 38 && Math.abs(dx) > Math.abs(dy)) {
+    selectOrbit(orbitIndex + (dx < 0 ? 1 : -1));
+  }
+}
+orbitStage.addEventListener('pointerup', finishOrbitGesture);
+orbitStage.addEventListener('pointercancel', finishOrbitGesture);
+orbitStage.addEventListener('lostpointercapture', finishOrbitGesture);
+selectOrbit(0);
